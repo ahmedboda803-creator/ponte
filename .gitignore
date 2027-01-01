@@ -1,0 +1,21 @@
+# أسرار وبيانات محلية
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.creds/
+*.pem
+*.key
+*.p12
+
+# مخرجات وأدوات
+node_modules/
+dist/
+build/
+.wrangler/
+.DS_Store
+*.log
+
+# نسخ احتياطية
+*.bak
+*.orig

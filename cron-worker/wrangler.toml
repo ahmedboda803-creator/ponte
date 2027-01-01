@@ -1,0 +1,9 @@
+name = "bonde-cron"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bonde"
+database_id = "54b45d94-6d48-4b6d-9042-8c0fb1ed5e94"

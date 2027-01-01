@@ -1,0 +1,324 @@
+/* شاشة الكاشير: ليها شكلها لوحدها، بس بنفس ألوان وخطوط الموقع. */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--ds-page, #fdfcfb);
+  color: var(--ds-foreground-1, #4d3533);
+  font-family: "GT America", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- دخول ---------- */
+.cz-login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.cz-login-card {
+  width: min(420px, 100%);
+  background: #fff;
+  border: 1px solid var(--ds-border, rgba(77,53,51,.2));
+  border-radius: 16px;
+  padding: 26px;
+  display: grid;
+  gap: 14px;
+}
+.cz-login-logo { width: 96px; justify-self: center; }
+.cz-login-card h1 { margin: 0; font-size: 22px; text-align: center; }
+.cz-login-card label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.cz-login-card input {
+  height: 46px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--ds-border, rgba(77,53,51,.25));
+  font: inherit; font-size: 16px; background: #fff; color: inherit;
+}
+.cz-hint { margin: 0; font-size: 13px; color: var(--ds-foreground-2, rgba(77,53,51,.7)); text-align: center; }
+.cz-msg { margin: 0; font-size: 14px; color: var(--ds-danger, #ed313e); text-align: center; }
+
+/* ---------- الهيكل ---------- */
+/* flex بدل grid: التنبيه المخفي (offline) مبيزحلقش الصفوف، فالإجماليات تفضل بارتفاعها الطبيعي */
+.cz-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.cz-main { flex: 1 1 auto; }
+.cz-totals { flex: 0 0 auto; }
+.cz-offline { background: var(--ds-danger, #ed313e); color: #fff; padding: 10px 16px; text-align: center; font-weight: 700; font-size: 15px; }
+
+.cz-top {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--ds-foreground-1, #4d3533); color: #fdfcfb;
+}
+.cz-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.cz-brand img { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 8px; padding: 2px; }
+.cz-top-mid { display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: .85; }
+.cz-top-actions { display: flex; gap: 8px; margin-inline-start: auto; flex-wrap: wrap; }
+.cz-pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.18); }
+.cz-pill.is-off { background: var(--ds-danger, #ed313e); }
+
+.cz-btn {
+  min-height: 38px; padding: 0 14px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1);
+  color: inherit; font: inherit; font-size: 14px; font-weight: 600;
+}
+@media (hover: hover) {
+  .cz-btn:hover { background: rgba(255,255,255,.2); }
+}
+.cz-btn.is-primary { background: var(--ds-foreground-1, #4d3533); color: #fdfcfb; border-color: transparent; }
+.cz-btn.is-danger { background: var(--ds-danger, #ed313e); color: #fff; border-color: transparent; }
+.cz-btn.is-ok { background: var(--ds-success, #73a89a); color: #fff; border-color: transparent; }
+.cz-main .cz-btn, .cz-modal .cz-btn { border-color: var(--ds-border, rgba(77,53,51,.25)); background: #fff; color: var(--ds-foreground-1, #4d3533); }
+.cz-main .cz-btn.is-primary, .cz-modal .cz-btn.is-primary { background: var(--ds-foreground-1, #4d3533); color: #fdfcfb; }
+.cz-main .cz-btn.is-danger, .cz-modal .cz-btn.is-danger { background: var(--ds-danger, #ed313e); color: #fff; }
+.cz-main .cz-btn.is-ok, .cz-modal .cz-btn.is-ok { background: var(--ds-success, #73a89a); color: #fff; }
+
+.cz-main { display: grid; grid-template-columns: 1fr 390px; gap: 12px; padding: 12px; min-height: 0; }
+.cz-current, .cz-side {
+  background: #fff; border: 1px solid var(--ds-border, rgba(77,53,51,.18));
+  border-radius: 14px; padding: 16px; overflow: auto; min-height: 0;
+}
+.cz-empty { display: grid; place-items: center; height: 100%; text-align: center; color: var(--ds-foreground-2, rgba(77,53,51,.7)); font-size: 18px; gap: 10px; }
+
+/* ---------- الطلب الحالي ---------- */
+.cz-order-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.cz-order-no { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+.cz-order-time { font-size: 16px; color: var(--ds-foreground-2, rgba(77,53,51,.7)); }
+.cz-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--ds-muted, #f6f2ef); }
+.cz-tag.is-new { background: rgba(237,49,62,.12); color: var(--ds-danger, #ed313e); }
+.cz-tag.is-prep { background: rgba(216,183,106,.25); }
+.cz-tag.is-done { background: rgba(115,168,154,.18); color: #3f6f63; }
+.cz-tag.is-refund { background: rgba(237,49,62,.12); color: #b3261e; }
+.cz-customer { font-size: 17px; line-height: 1.7; margin: 6px 0 12px; }
+.cz-customer a { color: inherit; }
+.cz-items { display: grid; gap: 6px; margin: 12px 0; }
+.cz-item { display: flex; justify-content: space-between; gap: 12px; font-size: 19px; padding: 6px 0; border-bottom: 1px dashed var(--ds-hairline, rgba(77,53,51,.1)); }
+.cz-item b { font-weight: 700; }
+.cz-note { background: rgba(216,183,106,.18); border-radius: 10px; padding: 10px 12px; font-size: 16px; margin: 10px 0; }
+.cz-sums { display: grid; gap: 4px; margin-top: 12px; font-size: 16px; }
+.cz-sums .row { display: flex; justify-content: space-between; }
+.cz-sums .grand { font-size: 26px; font-weight: 700; border-top: 1px solid var(--ds-border, rgba(77,53,51,.2)); padding-top: 8px; margin-top: 6px; }
+.cz-order-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+/* أزرار الطلب تفضل ظاهرة تحت الكارت حتى لو التفاصيل أطول من الشاشة (تابلت بورتريه) */
+.cz-current { position: relative; }
+.cz-order-actions {
+  position: sticky; bottom: 0; z-index: 3;
+  background: #fff; padding-top: 10px; padding-bottom: 2px;
+  box-shadow: 0 -10px 14px rgba(255,255,255,.96);
+}
+.cz-order-actions .cz-btn { min-height: 46px; font-size: 15px; padding: 0 18px; }
+
+/* ---------- قايمة الطلبات ---------- */
+.cz-side-title { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.cz-count { font-size: 13px; font-weight: 700; background: var(--ds-muted, #f6f2ef); border-radius: 999px; padding: 2px 9px; }
+.cz-orders { display: grid; gap: 8px; }
+.cz-row {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center;
+  border: 1px solid var(--ds-border, rgba(77,53,51,.18)); border-radius: 12px; padding: 9px 10px; cursor: pointer;
+}
+.cz-row.is-active { border-color: var(--ds-foreground-1, #4d3533); box-shadow: 0 0 0 1px var(--ds-foreground-1, #4d3533) inset; }
+.cz-row.is-rejected { opacity: .5; }
+.cz-row-no { font-weight: 700; font-size: 15px; }
+.cz-row-sub { font-size: 12.5px; color: var(--ds-foreground-2, rgba(77,53,51,.7)); }
+.cz-row-total { font-weight: 700; font-size: 15px; text-align: end; }
+.cz-row-btns { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+.cz-row-btns .cz-btn { min-height: 32px; font-size: 13px; padding: 0 10px; }
+
+/* ---------- الإجماليات ---------- */
+.cz-totals { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-top: 1px solid var(--ds-border, rgba(77,53,51,.2)); font-size: 15px; }
+.cz-totals b { font-size: 17px; }
+.cz-totals .spacer { margin-inline-start: auto; }
+.cz-muted { color: var(--ds-foreground-2, rgba(77,53,51,.7)); font-size: 12.5px; }
+
+/* ---------- تنبيه الطلب الجديد ---------- */
+.cz-alert {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  background: rgba(237,49,62,.94); color: #fff; text-align: center; padding: 24px;
+  animation: cz-flash 900ms ease-in-out 3;
+}
+.cz-alert-inner { display: grid; gap: 10px; }
+.cz-alert-title { font-size: 34px; font-weight: 700; }
+.cz-alert-no { font-size: 76px; font-weight: 700; letter-spacing: 3px; }
+.cz-alert-sub { font-size: 22px; }
+@keyframes cz-flash { 0%,100% { background: rgba(237,49,62,.94); } 50% { background: rgba(216,183,106,.96); } }
+
+/* ---------- المودالات ---------- */
+.cz-modal { position: fixed; inset: 0; z-index: 90; background: rgba(20,12,10,.6); display: grid; place-items: center; padding: 20px; }
+.cz-modal-card { width: min(520px, 100%); background: #fff; border-radius: 16px; padding: 22px; display: grid; gap: 14px; max-height: 90vh; overflow: auto; }
+.cz-modal-card h2 { margin: 0; font-size: 20px; }
+.cz-field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.cz-field select, .cz-field input[type=text] { height: 44px; border-radius: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); font: inherit; padding: 0 10px; background: #fff; }
+.cz-check { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.cz-check input { width: 20px; height: 20px; }
+.cz-summary { display: grid; gap: 6px; font-size: 16px; }
+.cz-summary .row { display: flex; justify-content: space-between; }
+.cz-summary .grand { font-size: 22px; font-weight: 700; border-top: 1px solid var(--ds-border); padding-top: 8px; }
+.cz-summary .row.is-refund { color: #b3261e; }
+.cz-modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* ---------- الفاتورة (طباعة) ---------- */
+#print-area { display: none; }
+/* عرض الفاتورة ثابت على مقاس الورق، حتى لو المتصفح حط صفحة أوسع */
+#print-area.paper-80 { width: 80mm; }
+#print-area.paper-58 { width: 58mm; }
+.cz-receipt { width: 100%; color: #000; background: #fff; font-family: "GT America", Tahoma, Arial, sans-serif; line-height: 1.45; }
+.cz-receipt .r-head { text-align: center; }
+.cz-receipt .r-name { font-size: 5.2mm; font-weight: 700; letter-spacing: .4mm; }
+.cz-receipt .r-sub { font-size: 2.4mm; letter-spacing: .3mm; }
+.cz-receipt .r-hr { border-top: .3mm dashed #000; margin: 1.6mm 0; }
+.cz-receipt .r-line { display: flex; justify-content: space-between; gap: 2mm; font-size: 3mm; }
+.cz-receipt .r-line.r-strong { font-weight: 700; }
+.cz-receipt .r-item { display: flex; justify-content: space-between; gap: 2mm; font-size: 3.1mm; margin: .8mm 0; }
+.cz-receipt .r-item .q { font-weight: 700; margin-inline-end: 1mm; }
+.cz-receipt .r-item .n { flex: 1; }
+.cz-receipt .r-note { font-size: 2.9mm; border: .3mm solid #000; padding: 1mm; margin: 1.2mm 0; }
+.cz-receipt .r-total { display: flex; justify-content: space-between; font-size: 4.6mm; font-weight: 700; margin-top: 1mm; }
+.cz-receipt .r-center { text-align: center; }
+.cz-receipt .r-small { font-size: 2.4mm; }
+.cz-receipt .r-foot { margin-top: 2mm; text-align: center; font-size: 2.6mm; }
+
+/* ورق 58 مم: خطوط أصغر شوية عشان كل حاجة تدخل في العرض */
+#print-area.paper-58 .cz-receipt { font-size: 2.4mm; }
+#print-area.paper-58 .r-name { font-size: 4.4mm; }
+#print-area.paper-58 .r-line, #print-area.paper-58 .r-item { font-size: 2.6mm; }
+#print-area.paper-58 .r-total { font-size: 3.8mm; }
+#print-area.paper-58 .r-note { font-size: 2.4mm; }
+#print-area.paper-58 .r-small, #print-area.paper-58 .r-foot { font-size: 2.1mm; }
+
+@media print {
+  html, body { background: #fff !important; height: auto; }
+  body > *:not(#print-area) { display: none !important; }
+  #print-area { display: block !important; }
+  .cz-receipt { page-break-inside: avoid; }
+}
+
+/* ---------- تابلت ولمس ----------
+   العرض (لاندسكيب): الطلب الحالي وقايمة الطلبات جنب بعض.
+   الطول (بورتريه) أو شاشة ضيقة: فوق بعض. الإجماليات دايماً ثابتة تحت. */
+@media (max-width: 899px), (orientation: portrait) {
+  .cz-main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .cz-side { max-height: none; }
+}
+@media (max-width: 899px) {
+  .cz-top-actions { width: 100%; margin-inline-start: 0; }
+}
+
+/* أزرار كبيرة تتضغط بالصباع، من غير hover */
+@media (pointer: coarse) {
+  .cz-top { padding: 12px 14px; gap: 10px; }
+  .cz-btn { min-height: 52px; font-size: 16px; padding: 0 16px; }
+  .cz-brand { font-size: 18px; }
+  .cz-brand img { width: 40px; height: 40px; }
+  .cz-current, .cz-side { padding: 14px; }
+  .cz-order-no { font-size: 34px; }
+  .cz-order-time { font-size: 18px; }
+  .cz-customer { font-size: 19px; }
+  .cz-item { font-size: 20px; padding: 10px 0; }
+  .cz-note { font-size: 17px; }
+  .cz-sums { font-size: 18px; }
+  .cz-sums .grand { font-size: 30px; }
+  .cz-order-actions { gap: 10px; margin-top: 16px; }
+  .cz-order-actions .cz-btn { min-height: 64px; font-size: 18px; padding: 0 20px; flex: 1 1 45%; }
+  .cz-side-title { font-size: 18px; }
+  .cz-row { padding: 14px 12px; gap: 10px; }
+  .cz-row-no, .cz-row-total { font-size: 17px; }
+  .cz-row-sub { font-size: 14px; }
+  .cz-row-btns { gap: 8px; }
+  .cz-row-btns .cz-btn { min-height: 50px; font-size: 16px; padding: 0 16px; flex: 1 1 auto; }
+  .cz-totals { font-size: 16px; gap: 16px; padding: 12px 14px; }
+  .cz-totals b { font-size: 19px; }
+  .cz-field select, .cz-field input[type=text] { height: 54px; font-size: 16px; }
+  .cz-check { min-height: 54px; font-size: 17px; }
+  .cz-check input { width: 28px; height: 28px; }
+  .cz-modal-card { padding: 18px; }
+  .cz-modal-actions { gap: 10px; }
+  .cz-modal-actions .cz-btn { min-height: 54px; flex: 1 1 auto; }
+  .cz-alert-title { font-size: 30px; }
+  .cz-alert-no { font-size: 64px; }
+  .cz-login-card input { height: 54px; }
+  .cz-login-card .cz-btn { min-height: 54px; font-size: 17px; }
+}
+
+/* رد فعل الضغط بدل الـ hover */
+.cz-btn:active { filter: brightness(.93); }
+.cz-row:active { background: var(--ds-muted, #f6f2ef); }
+
+/* شريط الإجماليات يفضل ظاهر مهما اتحركت الشاشة */
+.cz-totals {
+  position: sticky; bottom: 0; z-index: 6;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.05);
+}
+
+/* أزرار تنبيه الطلب الجديد (تابلت) */
+.cz-alert-actions { display: grid; gap: 12px; margin-top: 16px; width: min(440px, 100%); justify-self: center; }
+.cz-alert-print {
+  min-height: 88px; font-size: 26px; font-weight: 800;
+  background: #fff !important; color: var(--ds-danger, #ed313e) !important; border: 3px solid #fff !important;
+}
+.cz-alert-dismiss {
+  min-height: 58px; font-size: 18px;
+  background: rgba(255,255,255,.16) !important; color: #fff !important; border-color: rgba(255,255,255,.55) !important;
+}
+
+/* ---------- طلب جديد من الكاشير ---------- */
+.cz-btn.is-new-order { background: var(--ds-success, #73a89a); border-color: transparent; color: #fff; font-weight: 700; }
+.cz-new { position: fixed; inset: 0; z-index: 70; background: var(--ds-page, #fdfcfb); display: flex; flex-direction: column; }
+.cz-new-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ds-foreground-1, #4d3533); color: #fdfcfb; }
+.cz-new-bar h2 { margin: 0; font-size: 18px; }
+.cz-new-bar #no-last { margin-inline-start: auto; }
+.cz-new-body { flex: 1 1 auto; display: grid; grid-template-columns: 1fr 380px; gap: 12px; padding: 12px; min-height: 0; }
+.cz-new-menu { background: #fff; border: 1px solid var(--ds-border, rgba(77,53,51,.18)); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.cz-new-search { flex: 0 0 auto; height: 46px; border-radius: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); padding: 0 12px; font: inherit; font-size: 16px; background: #fff; color: inherit; }
+.cz-new-cats { flex: 0 0 auto; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.cz-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); background: #fff; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.cz-chip.is-on { background: var(--ds-foreground-1, #4d3533); color: #fdfcfb; border-color: transparent; }
+.cz-new-items { flex: 1 1 auto; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; align-content: start; }
+.cz-item-card { border: 1px solid var(--ds-border, rgba(77,53,51,.18)); border-radius: 12px; padding: 10px; display: grid; gap: 6px; }
+.cz-item-name { font-weight: 700; font-size: 15px; }
+.cz-item-cat { font-size: 12px; color: var(--ds-foreground-2, rgba(77,53,51,.65)); }
+.cz-item-sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+.cz-size { flex: 1 1 auto; min-height: 44px; border-radius: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); background: #fff; color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; font: inherit; cursor: pointer; }
+.cz-size .s { font-size: 13px; color: var(--ds-foreground-2, rgba(77,53,51,.7)); }
+.cz-size .p { font-weight: 700; }
+.cz-new-cart { background: #fff; border: 1px solid var(--ds-border, rgba(77,53,51,.18)); border-radius: 14px; display: flex; flex-direction: column; min-height: 0; }
+.cz-new-lines { flex: 0 1 38%; min-height: 84px; overflow: auto; padding: 10px; display: grid; gap: 8px; align-content: start; }
+.cz-cart-line { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ds-border, rgba(77,53,51,.18)); border-radius: 10px; padding: 8px; }
+.cz-cart-name { flex: 1 1 auto; min-width: 0; }
+.cz-cart-name .n { font-weight: 700; font-size: 14px; }
+.cz-cart-name .p { font-size: 12.5px; color: var(--ds-foreground-2, rgba(77,53,51,.7)); }
+.cz-cart-qty { display: flex; align-items: center; gap: 4px; }
+.cz-qbtn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); background: #fff; color: inherit; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.cz-qbtn.is-del { color: var(--ds-danger, #ed313e); }
+.cz-qnum { min-width: 24px; text-align: center; font-weight: 700; }
+.cz-new-fields { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px; border-top: 1px solid var(--ds-border, rgba(77,53,51,.18)); display: grid; gap: 8px; }
+.cz-new-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.cz-new-foot { padding: 10px; border-top: 1px solid var(--ds-border, rgba(77,53,51,.18)); display: grid; gap: 8px; }
+.cz-new-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; }
+.cz-new-total b { font-size: 24px; }
+.cz-new-foot .cz-btn { min-height: 56px; font-size: 18px; }
+.cz-new-foot .cz-btn[disabled] { opacity: .5; }
+.cz-toast { position: fixed; inset-inline: 12px; bottom: 84px; z-index: 95; background: var(--ds-foreground-1, #4d3533); color: #fdfcfb; padding: 12px 16px; border-radius: 12px; text-align: center; font-weight: 600; }
+
+@media (max-width: 899px), (orientation: portrait) {
+  .cz-new-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr); }
+}
+@media (pointer: coarse) {
+  .cz-size { min-height: 56px; font-size: 16px; }
+  .cz-qbtn { width: 48px; height: 48px; }
+  .cz-chip { min-height: 48px; font-size: 16px; }
+  .cz-new-search { height: 54px; }
+  .cz-new-items { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+}
+
+/* المدفوع والباقي في الطلب الجديد (زي برامج الكاشير) */
+.cz-cash { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.18)); border-radius: 12px; background: rgba(77,53,51,.03); }
+.cz-cash-quick { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cz-cash-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.cz-cash-quick button { min-height: 40px; padding: 0 2px; border-radius: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); background: #fff; color: inherit; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cz-cash-quick button.is-clear { font-weight: 600; color: #b3261e; }
+.cz-cash-change { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.cz-cash-change b { font-size: 21px; white-space: nowrap; }
+.cz-cash-change.is-short b { color: #b3261e; }
+.cz-cash-change.is-ok b { color: #1b7f3b; }
+.cz-field input[type=number] { height: 44px; border-radius: 10px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); font: inherit; padding: 0 10px; background: #fff; }
+.cz-new-count { font-size: 13px; font-weight: 600; color: rgba(77,53,51,.65); }
+.cz-qnum { width: 56px; min-width: 44px; height: 40px; text-align: center; font: inherit; font-weight: 700; border-radius: 8px; border: 1px solid var(--ds-border, rgba(77,53,51,.25)); background: #fff; }
+@media (pointer: coarse) {
+  .cz-cash-quick button { min-height: 54px; font-size: 16px; }
+  .cz-field input[type=number] { height: 54px; font-size: 16px; }
+  .cz-qnum { height: 48px; font-size: 16px; }
+}

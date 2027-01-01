@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4d3533">
+<title>بونتي · الكاشير</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/main.css?v=20270101a">
+<link rel="stylesheet" href="/cashier.css?v=20270101a">
+</head>
+<body>
+
+<section id="login" class="cz-login" hidden>
+  <form id="login-form" class="cz-login-card">
+    <img class="cz-login-logo" src="/assets/LT6HM2BD.webp" alt="بونتي">
+    <h1>كاشير بونتي</h1>
+    <p class="cz-hint">دخول بحساب صاحب المطعم أو حسابك.</p>
+    <label>الموبايل أو الإيميل
+      <input id="login-id" type="text" inputmode="text" autocomplete="username" required>
+    </label>
+    <label>كلمة السر
+      <input id="login-pass" type="password" autocomplete="current-password" required>
+    </label>
+    <label id="login-code-wrap" hidden>كود التحقق
+      <input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="20">
+    </label>
+    <button type="submit" class="cz-btn is-primary" id="login-btn">دخول</button>
+    <p id="login-msg" class="cz-msg" hidden></p>
+  </form>
+</section>
+
+<div id="shell" class="cz-shell" hidden>
+  <div id="offline" class="cz-offline" hidden>الاتصال بالسيرفر اتقطع. بنحاول نوصل تاني…</div>
+  <header class="cz-top">
+    <div class="cz-brand"><img src="/assets/LT6HM2BD.webp" alt=""><span>كاشير بونتي</span></div>
+    <div class="cz-top-mid">
+      <span id="net-pill" class="cz-pill">متصل</span>
+      <span id="print-pill" class="cz-pill">الطباعة: تلقائي</span>
+      <span id="last-sync" class="cz-muted"></span>
+    </div>
+    <div class="cz-top-actions">
+      <button id="btn-new" type="button" class="cz-btn is-new-order">+ طلب جديد</button>
+      <button id="btn-refund" type="button" class="cz-btn">مرتجع</button>
+      <button id="btn-sound" type="button" class="cz-btn">الصوت: شغال</button>
+      <button id="btn-settings" type="button" class="cz-btn">الإعدادات</button>
+      <button id="btn-shift" type="button" class="cz-btn">تقفيل الشيفت</button>
+      <button id="btn-full" type="button" class="cz-btn">شاشة كاملة</button>
+      <button id="btn-logout" type="button" class="cz-btn">خروج</button>
+    </div>
+  </header>
+  <main class="cz-main">
+    <section class="cz-current" id="current"></section>
+    <aside class="cz-side">
+      <h2 class="cz-side-title">طلبات النهارده <span id="orders-count" class="cz-count">0</span></h2>
+      <div id="orders" class="cz-orders"></div>
+    </aside>
+  </main>
+  <footer class="cz-totals" id="totals"></footer>
+</div>
+
+
+<section id="new-order" class="cz-new" hidden>
+  <div class="cz-new-bar">
+    <button id="no-back" type="button" class="cz-btn">رجوع</button>
+    <h2>طلب جديد</h2>
+    <button id="no-last" type="button" class="cz-btn" hidden>آخر طلب عملته</button>
+  </div>
+  <div class="cz-new-body">
+    <div class="cz-new-menu">
+      <input id="no-search" class="cz-new-search" type="search" placeholder="دوّر على صنف…" autocomplete="off">
+      <div id="no-cats" class="cz-new-cats"></div>
+      <div id="no-items" class="cz-new-items"></div>
+    </div>
+    <aside class="cz-new-cart">
+      <div id="no-lines" class="cz-new-lines"></div>
+      <div class="cz-new-fields">
+        <div id="no-types" class="cz-new-chips"></div>
+        <div id="no-pays" class="cz-new-chips"></div>
+        <div id="no-cash" class="cz-cash">
+          <div id="no-cash-quick" class="cz-cash-quick"></div>
+          <div class="cz-cash-row">
+            <label class="cz-field">المدفوع
+              <input id="no-paid" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
+            </label>
+            <div id="no-cash-change" class="cz-cash-change"><span>الباقي</span><b id="no-change">—</b></div>
+          </div>
+        </div>
+        <label id="no-area-wrap" class="cz-field" hidden>المنطقة
+          <select id="no-area"></select>
+        </label>
+        <label class="cz-field" id="no-name-wrap">الاسم
+          <input id="no-name" type="text" autocomplete="off">
+        </label>
+        <label class="cz-field" id="no-phone-wrap">الموبايل
+          <input id="no-phone" type="tel" inputmode="tel" autocomplete="off">
+        </label>
+        <label class="cz-field" id="no-address-wrap" hidden>العنوان (اختياري)
+          <input id="no-address" type="text" autocomplete="off">
+        </label>
+        <label class="cz-field">ملاحظة
+          <input id="no-note" type="text" autocomplete="off">
+        </label>
+      </div>
+      <div class="cz-new-foot">
+        <div class="cz-new-count" id="no-count">0 صنف</div>
+        <div class="cz-new-total"><span>الإجمالي</span><b id="no-total">0 ج.م</b></div>
+        <button id="no-confirm" type="button" class="cz-btn is-primary">تأكيد الطلب</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="toast" class="cz-toast" hidden></div>
+<div id="alert" class="cz-alert" hidden></div>
+<div id="modal" class="cz-modal" hidden><div class="cz-modal-card" id="modal-card"></div></div>
+
+<div id="print-area"></div>
+<script src="/cashier.js?v=20270101a"></script>
+</body>
+</html>
